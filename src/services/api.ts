@@ -61,7 +61,7 @@ export async function requisitar<T>(
       body: opcoes.corpo !== undefined ? JSON.stringify(opcoes.corpo) : undefined,
     });
   } catch {
-    throw new ApiError(0, `Não foi possível conectar ao servidor (${opcoes.baseUrl ?? API_URL}).`);
+    throw new ApiError(0, `Não foi possível conectar ao servidor (${opcoes.baseUrl ?? (API_URL || 'mesma origem')}).`);
   }
 
   const texto = await resposta.text();

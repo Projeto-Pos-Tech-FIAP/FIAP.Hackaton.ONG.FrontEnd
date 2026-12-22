@@ -6,3 +6,5 @@ coverage
 .github
 __tests__
 *.md
+.env
+.env.*

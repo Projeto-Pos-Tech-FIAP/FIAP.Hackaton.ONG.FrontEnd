@@ -31,6 +31,15 @@ npm start                   # QR code para o Expo Go
 
 Para entrar como gestor, use `gestor@esperancasolidaria.org` com a senha definida em `KEYCLOAK_GESTOR_PASSWORD` no `.env` do Orchestration. Os doadores se cadastram pelo próprio app.
 
+### Versão web servida pela plataforma
+
+O `Dockerfile` gera o bundle web (`expo export`) e o serve com **nginx**, que também faz **proxy de `/api/` para o Kong**. O app chama a API na mesma origem, sem CORS e sem configurar URL. O destino do proxy vem da variável `API_GATEWAY_URL` (padrão `http://kong:8000`).
+
+| Ambiente | Endereço do app web |
+|---|---|
+| Docker Compose (Orchestration) | http://localhost:8082 |
+| Kubernetes (Docker Desktop) | http://localhost:30081 |
+
 ## Estrutura
 
 ```
@@ -57,4 +66,4 @@ São 37 testes: validação e máscara de CPF, formatação de moeda e datas, va
 
 ## CI
 
-`.github/workflows/ci.yml` roda a cada push na `main`: typecheck, lint, testes com cobertura, `expo export --platform web` (artefato) e a **imagem Docker da versão web** (nginx) publicada em `ghcr.io/projeto-pos-tech-fiap/conexao-mobile-web`.
+`.github/workflows/ci.yml` roda a cada push na `main`: typecheck, lint, testes com cobertura, `expo export --platform web` (artefato) e a **imagem Docker da versão web** (nginx + proxy para o Kong) publicada em `ghcr.io/projeto-pos-tech-fiap/conexao-mobile-web`. Os workflows e2e do Orchestration sobem essa imagem e validam o bundle e o proxy `/api`.
